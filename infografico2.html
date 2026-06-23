@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Research | H1 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050510;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+        .bg-glow .orb1 { width: 400px; height: 400px; background: #7c3aed; top: -100px; left: -100px; animation-delay: 0s; }
+        .bg-glow .orb2 { width: 350px; height: 350px; background: #06b6d4; top: 30%; right: -80px; animation-delay: 2s; }
+        .bg-glow .orb3 { width: 300px; height: 300px; background: #10b981; bottom: 20%; left: 10%; animation-delay: 4s; }
+        .bg-glow .orb4 { width: 250px; height: 250px; background: #f59e0b; bottom: -50px; right: 20%; animation-delay: 6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 70px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.2));
+            border: 1px solid rgba(124,58,237,0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge .pulse {
+            width: 8px; height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 40%, #06b6d4 70%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .hero .subtitle span {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 70px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .metric-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124,58,237,0.3);
+            background: rgba(124,58,237,0.05);
+            box-shadow: 0 20px 40px rgba(124,58,237,0.1);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .metric-card:hover::before { opacity: 1; }
+
+        .metric-number {
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .timeline-section {
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 32px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #7c3aed, #06b6d4, #10b981, #f59e0b, #ef4444);
+            border-radius: 3px;
+            opacity: 0.4;
+        }
+
+        .month-group {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .month-group:nth-child(2) { animation-delay: 0.1s; }
+        .month-group:nth-child(3) { animation-delay: 0.2s; }
+        .month-group:nth-child(4) { animation-delay: 0.3s; }
+        .month-group:nth-child(5) { animation-delay: 0.4s; }
+        .month-group:nth-child(6) { animation-delay: 0.5s; }
+        .month-group:nth-child(7) { animation-delay: 0.6s; }
+
+        .month-marker {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .month-marker.jan { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+        .month-marker.feb { background: linear-gradient(135deg, #8b5cf6, #c084fc); }
+        .month-marker.mar { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+        .month-marker.apr { background: linear-gradient(135deg, #059669, #10b981); }
+        .month-marker.may { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .month-marker.jun { background: linear-gradient(135deg, #dc2626, #ef4444); }
+
+        .month-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .month-name {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .month-name.jan, .month-name.feb { color: #c4b5fd; }
+        .month-name.mar { color: #67e8f9; }
+        .month-name.apr { color: #6ee7b7; }
+        .month-name.may { color: #fcd34d; }
+        .month-name.jun { color: #fca5a5; }
+
+        .month-count {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .achievement {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.12);
+            transform: translateX(6px) scale(1.01);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .achievement::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            transition: width 0.3s;
+        }
+
+        .achievement:hover::after { width: 5px; }
+
+        .achievement.cat-jan::after { background: #7c3aed; }
+        .achievement.cat-feb::after { background: #8b5cf6; }
+        .achievement.cat-mar::after { background: #06b6d4; }
+        .achievement.cat-apr::after { background: #10b981; }
+        .achievement.cat-may::after { background: #f59e0b; }
+        .achievement.cat-jun::after { background: #ef4444; }
+
+        .ach-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .ach-icon.data { background: rgba(6,182,212,0.15); }
+        .ach-icon.nps { background: rgba(16,185,129,0.15); }
+        .ach-icon.team { background: rgba(245,158,11,0.15); }
+        .ach-icon.delivery { background: rgba(124,58,237,0.15); }
+        .ach-icon.tech { background: rgba(239,68,68,0.15); }
+
+        .ach-content { flex: 1; }
+
+        .ach-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .ach-detail {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .ach-tag {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+
+        .ach-tag.data { background: rgba(6,182,212,0.15); color: #22d3ee; }
+        .ach-tag.nps { background: rgba(16,185,129,0.15); color: #34d399; }
+        .ach-tag.team { background: rgba(245,158,11,0.15); color: #fbbf24; }
+        .ach-tag.delivery { background: rgba(124,58,237,0.15); color: #c4b5fd; }
+        .ach-tag.tech { background: rgba(239,68,68,0.15); color: #fca5a5; }
+
+        .ongoing {
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.05), rgba(6,182,212,0.05));
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ongoing::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7c3aed, #06b6d4, #10b981);
+        }
+
+        .ongoing-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .ongoing-header .bolt {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .ongoing-header h3 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+        }
+
+        .ongoing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .ongoing-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 24px 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .ongoing-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .ongoing-card .oc-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .ongoing-card .oc-text {
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .team-growth {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .team-growth h3 {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .team-avatars {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .avatar:hover { transform: scale(1.15); }
+
+        .avatar.existing { background: linear-gradient(135deg, #1e293b, #334155); border: 2px solid #475569; }
+        .avatar.new { background: linear-gradient(135deg, #7c3aed, #a855f7); border: 2px solid #c4b5fd; box-shadow: 0 0 15px rgba(124,58,237,0.3); }
+
+        .avatar .join-date {
+            position: absolute;
+            bottom: -20px;
+            font-size: 9px;
+            color: #64748b;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c4b5fd, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .footer p {
+            font-size: 11px;
+            color: #475569;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 32px; }
+            .metrics { grid-template-columns: repeat(2, 1fr); }
+            .ongoing-grid { grid-template-columns: 1fr; }
+            .month-group { padding-left: 60px; }
+            .container { padding: 30px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="orb orb4"></div>
+    </div>
+
+    <div class="container">
+
+        <div class="hero">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                Market Research Team
+            </div>
+            <h1>Nossa Jornada<br>no H1 2025</h1>
+            <p class="subtitle">Seis meses de <span>conquistas</span>, <span>entregas de impacto</span> e <span>crescimento do time</span></p>
+        </div>
+
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-number">3</div>
+                <div class="metric-label">Novos Membros</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">2</div>
+                <div class="metric-label">Ciclos NPS</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">5+</div>
+                <div class="metric-label">Entregas Executivas</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">1&ordm;</div>
+                <div class="metric-label">Comit&ecirc; c/ Empres&ocirc;metro</div>
+            </div>
+        </div>
+
+        <div class="timeline-section">
+            <div class="timeline-line"></div>
+
+            <div class="month-group">
+                <div class="month-marker jan">J</div>
+                <div class="month-header">
+                    <span class="month-name jan">Janeiro</span>
+                    <span class="month-count">2 conquistas</span>
+                </div>
+                <div class="achievement cat-jan">
+                    <div class="ach-icon data">&#x1F4CA;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Nova fonte de dados: Empres&ocirc;metro</div>
+                        <div class="ach-detail">Milhares de registros a serem tratados, dezenas de campos a serem compreendidos e integrados ao ecossistema de dados</div>
+                        <span class="ach-tag data">DATA SOURCE</span>
+                    </div>
+                </div>
+                <div class="achievement cat-jan">
+                    <div class="ach-icon nps">&#x1F3AF;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">In&iacute;cio coleta NPS baseline &ndash; BUs faltantes</div>
+                        <div class="ach-detail">Seedcare, Biol&oacute;gicos e KAM inclu&iacute;dos no ciclo de pesquisa</div>
+                        <span class="ach-tag nps">NPS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-group">
+                <div class="month-marker feb">F</div>
+                <div class="month-header">
+                    <span class="month-name feb">Fevereiro</span>
+                    <span class="month-count">1 conquista</span>
+                </div>
+                <div class="achievement cat-feb">
+                    <div class="ach-icon team">&#x1F464;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Novo membro no time: Guilherme</div>
+                        <div class="ach-detail">Refor&ccedil;o para o time de pesquisa de mercado</div>
+                        <span class="ach-tag team">TEAM GROWTH</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-group">
+                <div class="month-marker mar">M</div>
+                <div class="month-header">
+                    <span class="month-name mar">Mar&ccedil;o</span>
+                    <span class="month-count">1 conquista</span>
+                </div>
+                <div class="achievement cat-mar">
+                    <div class="ach-icon delivery">&#x26A1;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Entrega em tempo recorde &ndash; Dados do Empres&ocirc;metro</div>
+                        <div class="ach-detail">Dados tratados e entregues com agilidade para apoiar a revis&atilde;o do Setting Price</div>
+                        <span class="ach-tag delivery">SPEED DELIVERY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-group">
+                <div class="month-marker apr">A</div>
+                <div class="month-header">
+                    <span class="month-name apr">Abril</span>
+                    <span class="month-count">5 conquistas</span>
+                </div>
+                <div class="achievement cat-apr">
+                    <div class="ach-icon delivery">&#x1F4B0;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">1&ordm; Comit&ecirc; de Pre&ccedil;os suportado por an&aacute;lises do Empres&ocirc;metro</div>
+                        <div class="ach-detail">Marco hist&oacute;rico: intelig&ecirc;ncia competitiva aplicada diretamente na tomada de decis&atilde;o de pricing</div>
+                        <span class="ach-tag delivery">MILESTONE</span>
+                    </div>
+                </div>
+                <div class="achievement cat-apr">
+                    <div class="ach-icon nps">&#x2705;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Fechamento baseline NPS 2025</div>
+                        <div class="ach-detail">Base de refer&ecirc;ncia consolidada para todas as BUs</div>
+                        <span class="ach-tag nps">NPS</span>
+                    </div>
+                </div>
+                <div class="achievement cat-apr">
+                    <div class="ach-icon team">&#x1F504;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Novo membro tempor&aacute;rio: Alcione (Short Assignment)</div>
+                        <span class="ach-tag team">TEAM GROWTH</span>
+                    </div>
+                </div>
+                <div class="achievement cat-apr">
+                    <div class="ach-icon delivery">&#x1F3A4;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Apresenta&ccedil;&atilde;o cen&aacute;rio de mercado para CMR e MarkComm</div>
+                        <span class="ach-tag delivery">EXECUTIVE</span>
+                    </div>
+                </div>
+                <div class="achievement cat-apr">
+                    <div class="ach-icon data">&#x1F331;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Proje&ccedil;&atilde;o de &aacute;rea plantada para o TPR</div>
+                        <span class="ach-tag data">ANALYTICS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-group">
+                <div class="month-marker may">M</div>
+                <div class="month-header">
+                    <span class="month-name may">Maio</span>
+                    <span class="month-count">2 conquistas</span>
+                </div>
+                <div class="achievement cat-may">
+                    <div class="ach-icon team">&#x1F464;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Novo membro no time: Nicolas</div>
+                        <span class="ach-tag team">TEAM GROWTH</span>
+                    </div>
+                </div>
+                <div class="achievement cat-may">
+                    <div class="ach-icon nps">&#x1F4CB;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">In&iacute;cio coleta NPS 2026</div>
+                        <div class="ach-detail">Novos p&uacute;blicos inclu&iacute;dos no ciclo de pesquisa</div>
+                        <span class="ach-tag nps">NPS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-group">
+                <div class="month-marker jun">J</div>
+                <div class="month-header">
+                    <span class="month-name jun">Junho</span>
+                    <span class="month-count">4 conquistas</span>
+                </div>
+                <div class="achievement cat-jun">
+                    <div class="ach-icon delivery">&#x1F3C6;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Fechamento pesquisas grandes feiras</div>
+                        <span class="ach-tag delivery">DELIVERY</span>
+                    </div>
+                </div>
+                <div class="achievement cat-jun">
+                    <div class="ach-icon data">&#x1F4D0;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Revis&atilde;o do rateio com base em dados</div>
+                        <span class="ach-tag data">ANALYTICS</span>
+                    </div>
+                </div>
+                <div class="achievement cat-jun">
+                    <div class="ach-icon delivery">&#x1F3A4;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Apresenta&ccedil;&atilde;o Drivers de Compra Bio no TPR</div>
+                        <span class="ach-tag delivery">EXECUTIVE</span>
+                    </div>
+                </div>
+                <div class="achievement cat-jun">
+                    <div class="ach-icon tech">&#x1F916;</div>
+                    <div class="ach-content">
+                        <div class="ach-title">Nova vers&atilde;o do rob&ocirc; de importa&ccedil;&otilde;es</div>
+                        <div class="ach-detail">Redu&ccedil;&atilde;o significativa no tempo de processamento de dados</div>
+                        <span class="ach-tag tech">AUTOMATION</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ongoing">
+            <div class="ongoing-header">
+                <div class="bolt">&#x26A1;</div>
+                <h3>Iniciativas Cont&iacute;nuas ao Longo do H1</h3>
+            </div>
+            <div class="ongoing-grid">
+                <div class="ongoing-card">
+                    <span class="oc-icon">&#x1F504;</span>
+                    <span class="oc-text">Discuss&otilde;es e mobiliza&ccedil;&otilde;es relacionadas ao NPS no SIP</span>
+                </div>
+                <div class="ongoing-card">
+                    <span class="oc-icon">&#x1F6E0;</span>
+                    <span class="oc-text">Constru&ccedil;&atilde;o da nova ferramenta de VPM com TI</span>
+                </div>
+                <div class="ongoing-card">
+                    <span class="oc-icon">&#x1F91D;</span>
+                    <span class="oc-text">Alinhamentos com time de neg&oacute;cio sobre VPM</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-growth">
+            <h3>Evolu&ccedil;&atilde;o do Time no H1</h3>
+            <div class="team-avatars">
+                <div class="avatar existing">Time<span class="join-date">Base</span></div>
+                <div class="avatar new">GUI<span class="join-date">Fev</span></div>
+                <div class="avatar new">ALC<span class="join-date">Abr</span></div>
+                <div class="avatar new">NIC<span class="join-date">Mai</span></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-logo">Market Research</div>
+            <p>H1 2025 &nbsp;&middot;&nbsp; Syngenta &nbsp;&middot;&nbsp; Brazil</p>
+        </div>
+
+    </div>
+</body>
+</html>
